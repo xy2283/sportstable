@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="bi/emblem.png"><title>2026 교육감기 학년별 육상경기대회</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#14202e;--sub:#6b7480;--line:#e8e5de;--brand:#00517f;--navy:#061c30;--soft:#eef4f7;--gold:#b08d4f;--gold2:#e3c98f;--m:#1b6f9e;--f:#b4527a;--final:#97682a;--shadow:0 1px 2px rgba(10,30,50,.04),0 8px 28px rgba(10,30,50,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard Variable","Pretendard","SUIT","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;word-break:keep-all}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.topbar img{display:block;width:216px;height:auto;margin:4px 0 4px -10px}
+nav{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+nav button{border:0;background:none;padding:19px 0 17px;font:inherit;font-size:14.5px;font-weight:600;color:var(--sub);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav button:hover{color:var(--ink)}
+nav button[aria-selected=true]{color:var(--navy);border-color:var(--gold)}
+
+header{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 420px at 85% -10%,rgba(46,135,190,.38),transparent 70%),linear-gradient(160deg,var(--navy),#0a2c49 60%,#0c3a5c);padding:58px 0 92px}
+header::before{content:"";position:absolute;right:-140px;top:-190px;width:620px;height:620px;border:1px solid rgba(227,201,143,.18);border-radius:50%;box-shadow:0 0 0 70px rgba(227,201,143,.035),0 0 0 71px rgba(227,201,143,.1)}
+header .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.32em;color:var(--gold2);margin-bottom:14px}
+header h1{font-size:clamp(27px,4.4vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.25}
+header p.sub{margin-top:12px;font-size:14.5px;color:rgba(255,255,255,.7)}
+.stats{display:flex;margin-top:30px}
+.stats div{padding:0 28px;border-left:1px solid rgba(255,255,255,.14)}
+.stats div:first-child{border:0;padding-left:0}
+.stats b{display:block;font-size:27px;font-weight:700;line-height:1.2}
+.stats span{font-size:12px;color:rgba(255,255,255,.58)}
+.emblem{flex:none;width:208px;height:208px;background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 1px var(--gold2),0 0 0 9px rgba(255,255,255,.07),0 24px 50px rgba(0,0,0,.3)}
+.emblem img{width:198px;height:198px}
+
+main{padding-bottom:64px}
+main>section{padding-top:28px}
+main>#search{padding-top:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:18px;box-shadow:var(--shadow)}
+#search .filters{position:relative;margin-top:-48px;box-shadow:0 2px 4px rgba(6,28,48,.06),0 22px 50px rgba(6,28,48,.13)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+select{cursor:pointer}
+input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(0,81,127,.1)}
+button:focus-visible,tr.link:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=search]{flex:1;min-width:200px;font-size:16.5px;padding:14px 18px;background:#fbfaf8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;color:var(--ink);transition:.18s}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip small{font-size:11px;color:var(--gold);margin-left:6px}
+.chip[aria-pressed=true] small{color:var(--gold2)}
+.count{font-size:13px;color:var(--sub);margin:4px 4px 14px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.ath{--c:var(--m);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px 16px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.ath.f{--c:var(--f)}
+.ath:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(10,30,50,.11)}
+.ath h3{font-size:19px;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ath h3>span:first-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:10px;vertical-align:middle;position:relative;top:-2px}
+.bib{font-size:12px;font-weight:600;color:var(--gold);border:1px solid #e6dac0;border-radius:99px;padding:1px 11px;white-space:nowrap}
+.meta{font-size:13px;color:var(--sub);margin:4px 0 12px}
+.meta button{border:0;background:none;font:inherit;font-weight:600;color:var(--brand);cursor:pointer}
+.meta button:hover{text-decoration:underline;text-underline-offset:3px}
+.ev{border-top:1px solid var(--line);padding:11px 0 5px;font-size:14px}
+.ev b{margin-right:8px}
+.when{display:block;margin-top:2px;font-size:12.5px;color:var(--sub)}
+.tag{display:inline-block;font-size:11px;border-radius:6px;padding:0 7px;background:var(--soft);color:var(--brand);font-weight:600}
+.tag.fin{background:#f7efdf;color:var(--final)}
+h2{font-size:17px;font-weight:700;margin:0 0 14px}
+h2::before{content:"";display:block;width:24px;height:2px;background:var(--gold);margin-bottom:10px}
+h2 .meta{font-weight:400}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px 10px;text-align:left;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--sub);border-bottom:1px solid #cfc9bc}
+td.wrapok{white-space:normal;min-width:180px}
+.heats{display:grid;gap:16px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.note{font-size:12.5px;color:var(--final);margin-top:8px}
+.empty{text-align:center;color:var(--sub);padding:48px 16px}
+mark{background:linear-gradient(transparent 58%,#f2dfae 58%);color:inherit}
+ol{padding-left:20px}li{margin:8px 0}
+li::marker{color:var(--gold);font-weight:700}
+tr.link{cursor:pointer}tr.link:hover{background:#faf8f3}
+footer{background:var(--navy);color:rgba(255,255,255,.55);font-size:12.5px;text-align:center;padding:30px 20px}
+[hidden]{display:none!important}
+@media(max-width:820px){.emblem{display:none}}
+@media(max-width:560px){
+.wrap{padding:0 14px}.topbar img{width:190px;margin-bottom:0}nav{width:100%;justify-content:space-between;gap:8px}nav button{padding:9px 0 11px;font-size:12.8px}
+header{padding:34px 0 76px}.stats div{padding:0 14px}.stats b{font-size:21px}
+.panel{padding:16px}.grid,.heats{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.topbar,.panel.filters,header,footer{display:none}body{background:#fff}.ath{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><img src="bi/signature.png" alt="모두가 빛나는 강원교육">
+<nav role="tablist">
+  <button data-tab="search">선수 검색</button>
+  <button data-tab="time">경기 시간표</button>
+  <button data-tab="heats">종목별 조편성</button>
+  <button data-tab="records">최고기록</button>
+  <button data-tab="info">대회 안내</button>
+</nav></div></div>
+<header><div class="wrap"><div>
+  <div class="eyebrow">GANGWON ATHLETICS 2026</div>
+  <h1>2026 교육감기<br>학년별 육상경기대회</h1>
+  <p class="sub">2026. 11. 4.(수) – 11. 7.(토) · 양양종합운동장 · 주최 강원특별자치도교육청</p>
+  <div class="stats" id="stats"></div>
+</div><div class="emblem"><img src="bi/emblem.png" alt="강원교육 BI 엠블럼"></div></div></header>
+<main class="wrap">
+
+<section id="search">
+  <div class="panel filters">
+    <div class="row">
+      <select id="scope" aria-label="검색 대상">
+        <option value="all">전체</option><option value="name">학생명</option><option value="school">학교명</option><option value="region">지역</option><option value="bib">번호</option>
+      </select>
+      <input type="search" id="q" placeholder="학생명 · 학교명 · 지역 · 번호 검색" autocomplete="off">
+    </div>
+    <div class="row" style="margin-top:8px">
+      <select id="level" aria-label="초중"><option value="">초·중 전체</option><option value="초">초등</option><option value="중">중등</option></select>
+      <select id="gender" aria-label="성별"><option value="">남·여 전체</option><option value="남">남</option><option value="여">여</option></select>
+      <select id="grade" aria-label="학년"><option value="">전 학년</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      <button class="chip" id="reset">초기화</button>
+    </div>
+    <div class="chips" id="regions"></div>
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div id="relayBox"></div>
+  <div class="grid" id="results"></div>
+</section>
+
+<section id="time" hidden></section>
+<section id="heats" hidden>
+  <div class="panel filters row">
+    <select id="hDiv" aria-label="부문"></select>
+    <select id="hEvent" aria-label="종목"></select>
+  </div>
+  <div class="heats" id="heatList"></div>
+</section>
+<section id="records" hidden></section>
+<section id="info" hidden></section>
+</main>
+<footer>강원특별자치도교육청 · 강원특별자치도육상연맹 · 양양군체육회</footer>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const REGIONS=[['춘천',1,83],['원주',91,165],['강릉',171,251],['속초양양',261,312],['동해',321,366],['태백',371,406],['삼척',411,438],['홍천',441,489],['철원',491,531],['횡성',541,598],['영월',601,664],['평창',671,703],['정선',711,777],['화천',781,842],['양구',851,917],['인제',921,985],['고성',991,1025]];
+const DAYS={1:'11/04(수)',2:'11/05(목)',3:'11/06(금)',4:'11/07(토)'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lines=s=>s.split('\n').map(l=>l.trim()).filter(Boolean);
+const regionOf=b=>(REGIONS.find(r=>b>=r[1]&&b<=r[2])||['미상'])[0];
+function divInfo(key){
+  const [div,grade='']=key.trim().split(' ');
+  return {key:key.trim(),div,grade,gender:div[0],level:div[1],bu:div[2]};
+}
+const divLabel=k=>{const d=divInfo(k);return `${d.gender}${d.level}${d.bu}부 ${d.grade?d.grade+'학년':'통합'}`};
+
+/* 자료 해석 */
+const heats=lines(ENTRIES).map(l=>{
+  const [key,event,round,first,list,note]=l.split('|');
+  return {...divInfo(key),event,round,note:note||'',rows:list.split(',').map((t,i)=>{
+    const p=t.trim().split(/\s+/);
+    return {lane:+first+i,bib:+p[0],name:p.slice(1,-1).join(' '),school:p[p.length-1]};
+  })};
+});
+const athletes=new Map();
+heats.forEach(h=>h.rows.forEach(r=>{
+  let a=athletes.get(r.bib);
+  if(!a) athletes.set(r.bib,a={bib:r.bib,name:r.name,school:r.school,region:regionOf(r.bib),div:h.div,grade:h.grade,gender:h.gender,level:h.level,bu:h.bu,events:[]});
+  a.events.push({heat:h,lane:r.lane});
+}));
+const people=[...athletes.values()].sort((a,b)=>a.bib-b.bib);
+const relays=lines(RELAYS).map(l=>{
+  const [key,event,first,list]=l.split('|');
+  return {...divInfo(key),event,teams:list.split(',').map((t,i)=>({lane:+first+i,region:t.trim()}))};
+});
+const schedule=lines(SCHEDULE).map(l=>{
+  const [day,time,event,keys,round]=l.split('|');
+  return {day:+day,time,event,keys:keys.split(',').map(k=>k.trim()),round};
+});
+function timesFor(key,event){
+  return schedule.filter(s=>s.event===event&&s.keys.includes(key))
+    .sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time));
+}
+const isField=e=>/뛰기|던지기/.test(e);
+const tag=r=>`<span class="tag ${r.startsWith('결승')?'fin':''}">${esc(r)}</span>`;
+const whenText=(key,event)=>timesFor(key,event).map(s=>`${s.round} ${DAYS[s.day]} ${s.time}`).join(' → ')||'시간표에 없음';
+
+/* 선수 검색 */
+let region='';
+const norm=s=>String(s).replace(/\s/g,'').toLowerCase();
+function hl(text,terms){
+  const t=terms.find(t=>t&&text.includes(t));
+  if(!t) return esc(text);
+  const i=text.indexOf(t);
+  return esc(text.slice(0,i))+'<mark>'+esc(t)+'</mark>'+esc(text.slice(i+t.length));
+}
+function matches(a,terms,scope){
+  return terms.every(t=>{
+    if(scope==='name') return norm(a.name).includes(t);
+    if(scope==='school') return norm(a.school).includes(t);
+    if(scope==='region') return a.region.includes(t.replace(/[시군]$/,''));
+    if(scope==='bib') return String(a.bib)===t;
+    return norm(a.name).includes(t)||norm(a.school).includes(t)||a.region.includes(t)||String(a.bib)===t;
+  });
+}
+function card(a,terms){
+  const ev=a.events.map(({heat:h,lane})=>`<div class="ev"><b>${esc(h.event)}</b>${tag(h.round)} <span class="tag">${lane}${isField(h.event)?'번째':/^(60|80|100|200|400)m|mH$/.test(h.event)?'레인':'번'}</span>
+    <span class="when">${esc(whenText(h.key,h.event))}</span></div>`).join('');
+  return `<article class="ath ${a.gender==='여'?'f':''}">
+    <h3><span>${hl(a.name,terms)}</span><span class="bib">No. ${a.bib}</span></h3>
+    <div class="meta"><button data-school="${esc(a.school)}">${hl(a.school,terms)}</button> · <button data-region="${esc(a.region)}">${hl(a.region,terms)}</button> · ${a.gender}${a.level}${a.bu}부 ${a.grade}학년</div>${ev}</article>`;
+}
+function search(){
+  const raw=$('#q').value.trim(), terms=raw?raw.split(/\s+/).map(norm):[];
+  const scope=$('#scope').value, lv=$('#level').value, gd=$('#gender').value, gr=$('#grade').value;
+  document.querySelectorAll('#regions .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.r===region));
+  const active=terms.length||region||lv||gd||gr;
+  if(!active){
+    $('#count').textContent=`개인종목 참가 선수 ${people.length}명`;
+    $('#relayBox').innerHTML='';
+    $('#results').innerHTML='<div class="panel empty" style="grid-column:1/-1">이름, 학교명, 지역을 입력하거나 위의 지역 버튼을 눌러 보세요.</div>';
+    return;
+  }
+  const found=people.filter(a=>(!region||a.region===region)&&(!lv||a.level===lv)&&(!gd||a.gender===gd)&&(!gr||a.grade===gr)&&matches(a,terms,scope));
+  const schools=new Set(found.map(a=>a.school)).size;
+  $('#count').textContent=`선수 ${found.length}명 · 학교 ${schools}곳`;
+  /* 릴레이는 선수 명단 없이 시·군 단위로 편성 */
+  let rg=region;
+  if(!rg&&terms.length===1&&(scope==='all'||scope==='region')){
+    const hit=REGIONS.filter(r=>terms[0].length>1&&r[0].includes(terms[0].replace(/[시군]$/,'')));
+    if(hit.length===1) rg=hit[0][0];
+  }
+  const rel=rg?relays.flatMap(r=>r.teams.filter(t=>t.region===rg&&(!lv||r.level===lv)&&(!gd||r.gender===gd)&&(!gr||r.grade===gr)).map(t=>({r,t}))):[];
+  $('#relayBox').innerHTML=rel.length?`<div class="panel"><h2>${esc(rg)} 릴레이 출전 ${rel.length}건 <span class="meta">(프로그램에 주자 명단 없음)</span></h2><div class="tbl"><table><tr><th>부문</th><th>종목</th><th>레인</th><th>일시</th></tr>${rel.map(({r,t})=>`<tr><td>${esc(divLabel(r.key))}</td><td>${esc(r.event)}</td><td>${t.lane}</td><td>${esc(whenText(r.key,r.event))}</td></tr>`).join('')}</table></div></div>`:'';
+  $('#results').innerHTML=found.map(a=>card(a,terms)).join('')||'<div class="panel empty" style="grid-column:1/-1">검색 결과가 없습니다.</div>';
+}
+$('#regions').innerHTML=REGIONS.map(r=>`<button class="chip" data-r="${r[0]}">${r[0]}<small>${people.filter(a=>a.region===r[0]).length}</small></button>`).join('');
+$('#regions').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;region=region===c.dataset.r?'':c.dataset.r;search()};
+['q','scope','level','gender','grade'].forEach(id=>$('#'+id).addEventListener('input',search));
+function reset(){['q','level','gender','grade'].forEach(id=>$('#'+id).value='');$('#scope').value='all';region=''}
+$('#reset').onclick=()=>{reset();search()};
+$('#results').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  reset();
+  if(b.dataset.school){$('#scope').value='school';$('#q').value=b.dataset.school}
+  else region=b.dataset.region;
+  search();scrollTo(0,0);
+};
+
+/* 시간표 */
+$('#time').innerHTML=[1,2,3,4].map(d=>{
+  const rows=schedule.filter(s=>s.day===d).sort((a,b)=>a.time.localeCompare(b.time));
+  return `<div class="panel"><h2>${d}일차 · ${DAYS[d]}</h2><div class="tbl"><table><tr><th>시각</th><th>종목</th><th>구분</th><th>대상</th></tr>${rows.map(s=>`<tr class="link" data-k="${esc(s.keys[0])}" data-e="${esc(s.event)}"><td><b>${s.time}</b></td><td>${esc(s.event)}</td><td>${tag(s.round)}</td><td class="wrapok">${s.keys.map(divLabel).map(esc).join(', ')}</td></tr>`).join('')}</table></div></div>`;
+}).join('')+'<p class="count">행을 누르면 해당 조편성을 봅니다. 11/07(토) 13:00 종합시상식.</p>';
+$('#time').onclick=e=>{const tr=e.target.closest('tr.link');if(!tr)return;showHeats(tr.dataset.k,tr.dataset.e);show('heats');scrollTo(0,0)};
+
+/* 조편성 */
+const divKeys=[...new Set([...heats,...relays].map(h=>h.key))].sort((a,b)=>{
+  const x=divInfo(a),y=divInfo(b),o=d=>(d.level==='초'?0:2)+(d.gender==='남'?0:1);
+  return o(x)-o(y)||x.bu-y.bu||(+x.grade||9)-(+y.grade||9);
+});
+$('#hDiv').innerHTML=divKeys.map(k=>`<option value="${k}">${divLabel(k)}</option>`).join('');
+function showHeats(key,event){
+  $('#hDiv').value=key;
+  const events=[...new Set([...heats,...relays].filter(h=>h.key===key).map(h=>h.event))];
+  $('#hEvent').innerHTML=events.map(e=>`<option>${esc(e)}</option>`).join('');
+  $('#hEvent').value=events.includes(event)?event:events[0];
+  const ev=$('#hEvent').value, when=esc(whenText(key,ev));
+  $('#heatList').innerHTML=heats.filter(h=>h.key===key&&h.event===ev).map(h=>`<div class="panel"><h2>${esc(h.round)}</h2><div class="meta">${when}</div><div class="tbl"><table><tr><th>${isField(h.event)?'순':'레인'}</th><th>번호</th><th>성명</th><th>학교</th><th>시·군</th></tr>${h.rows.map(r=>`<tr><td>${r.lane}</td><td>${r.bib}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.school)}</td><td>${regionOf(r.bib)}</td></tr>`).join('')}</table></div>${h.note?`<div class="note">※ ${esc(h.note)}</div>`:''}</div>`).join('')
+  +relays.filter(r=>r.key===key&&r.event===ev).map(r=>`<div class="panel"><h2>결승</h2><div class="meta">${when}</div><table><tr><th>레인</th><th>시·군</th></tr>${r.teams.map(t=>`<tr><td>${t.lane}</td><td><b>${esc(t.region)}</b></td></tr>`).join('')}</table></div>`).join('');
+}
+$('#hDiv').onchange=()=>showHeats($('#hDiv').value,$('#hEvent').value);
+$('#hEvent').onchange=()=>showHeats($('#hDiv').value,$('#hEvent').value);
+showHeats(divKeys[0]);
+
+/* 최고기록 */
+$('#records').innerHTML=RECORDS.split(/^\s*(?=\[)/m).filter(s=>s.trim()).map(sec=>{
+  const [head,...rows]=lines(sec);
+  return `<div class="panel"><h2>${esc(head.replace(/[\[\]]/g,''))} 최고기록</h2><div class="tbl"><table><tr><th>종목</th><th>소속</th><th>성명</th><th>기록</th><th>회수·연도</th></tr>${rows.map(l=>{
+    const p=l.split(/\s+/);
+    return `<tr><td>${esc(p[0])}</td><td>${esc(p[1]||'')}</td><td>${esc(p.slice(2,-2).join(' '))}</td><td><b>${esc(p[p.length-2]||'')}</b></td><td>${esc(p[p.length-1]||'')}</td></tr>`;
+  }).join('')}</table></div></div>`;
+}).join('');
+
+/* 대회 안내 */
+const notices=['대한육상경기연맹 경기규칙을 준용하며, 도내 형편에 따라 일부 조정할 수 있습니다.','트랙 100m~800m는 예선(2-3+2, 3-2+2)으로 결승에 진출하고, 1500m 이상은 조별 기록을 통합해 순위를 정합니다.','소집은 선수소집소에서 합니다. 트랙 20분 전, 필드 40분 전까지. 릴레이는 1시간 전 명단 제출, 20분 전 소집. 현장에서는 일절 소집하지 않습니다.','두 종목을 겸해 참가할 때는 소집실과 해당 심판원에게 신고합니다.','소집 완료까지 신고하지 않으면 불참으로 간주하며, 대리 신고는 인정하지 않습니다.','소집소에서 경기장까지는 담당 계원이 안내합니다.','스파이크와 번호표는 소집소에서 확인합니다. 못 길이: 트랙·필드 9mm 이하, 높이뛰기·창던지기 12mm 이하.','결승 1·2·3위는 시상계원의 지시에 따릅니다.','기구는 주최 측 준비물을 사용합니다(계측 임원 사전승인 시 예외).','감독·코치가 경기장에 들어가 지도하면 주의·경고 없이 실격될 수 있습니다. 관중석을 이용하세요.','부정출발은 1회에 실격입니다(규칙 162조).','가슴·등 번호표를 달지 않으면 실격될 수 있습니다.','시설·장비·기술 문제가 생기면 심판장 재량으로 재경기할 수 있습니다(125조 7항).','바 높이(시작) — 높이뛰기(5cm 단위): 남초4 1m10, 5학년 1m20, 6학년 1m30 / 여초4 1m00, 5학년 1m10, 6학년 1m20 / 여중1·2 1m30, 3학년 1m35 / 남중1 1m45, 2학년 1m50, 3학년 1m60 / 여고 1m40, 남고 1m60. 장대높이뛰기: 남중 2m00부터 20cm 단위.'];
+$('#info').innerHTML=`<div class="panel"><h2>대회 개요</h2><table>
+<tr><th>기간</th><td class="wrapok">2026. 11. 4. ~ 11. 7. (4일간)</td></tr>
+<tr><th>장소</th><td class="wrapok">양양종합운동장 · 양양군 일원</td></tr>
+<tr><th>주최</th><td class="wrapok">강원특별자치도교육청</td></tr>
+<tr><th>주관</th><td class="wrapok">강원특별자치도육상연맹 · 양양군체육회</td></tr>
+<tr><th>후원</th><td class="wrapok">강원특별자치도체육회 · 양양군 · 양양군의회 · 속초양양교육지원청</td></tr></table></div>
+<div class="panel"><h2>선수 유의사항</h2><ol>${notices.map(n=>`<li>${esc(n)}</li>`).join('')}</ol></div>
+<p class="count">대회 프로그램(10.23 최종)을 옮겨 적은 자료이며 경기 결과는 없습니다. 중요한 내용은 원본 PDF로 확인하세요.</p>`;
+
+/* 탭 */
+function show(id){
+  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));
+}
+document.querySelector('nav').onclick=e=>{if(e.target.dataset.tab)show(e.target.dataset.tab)};
+$('#stats').innerHTML=[[people.length,'개인종목 선수'],[new Set(people.map(a=>a.school+a.region)).size,'참가 학교'],[REGIONS.length,'시·군'],[4,'대회 일수']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+show('search');search();
+</script>
+</body>
+</html>
